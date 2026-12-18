@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07090f">
+<meta name="theme-color" content="#11110d">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="HUN LABS by Team Hunos. Explore apps, operating systems, Roblox projects and the people building them.">
 <title>HUN LABS | Team Hunos</title>
@@ -50,8 +50,10 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin-
 .grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,border-color .25s}
+.card{min-width:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-4px);border-color:#3f86d6}
+.card:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+a.card{color:inherit;text-decoration:none;cursor:pointer}
 
 /* Image frames: whole picture always visible, blurred copy fills the gaps */
 .frame{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:radial-gradient(circle,#1a3a66,#090e1a 72%);display:grid;place-items:center}
@@ -64,10 +66,18 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin-
 
 .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
 h3{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
-.body p{color:var(--muted);font-size:14px}
+.body p{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .status{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.8px;color:#ffe39a;background:#2a2314;border:1px solid #6d5a2c;border-radius:99px;padding:3px 10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .tags span{font-size:10px;font-weight:700;color:#b3d2f5;background:#132440;border-radius:6px;padding:4px 8px}
+.card-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;align-self:flex-start;margin-top:8px;padding:10px 15px;border-radius:10px;background:linear-gradient(110deg,#0875f5,#17a8ff);color:white;font-size:12px;font-weight:800;transition:filter .2s,transform .2s}
+.card-link:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.card-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.frame img{opacity:0;transition:opacity .25s ease}
+.frame.has-img img{opacity:1}
+.frame.image-failed{background:radial-gradient(circle at 50% 40%,#18345b,#090e1a 75%)}
+.frame.image-failed .fallback{visibility:visible}
+
 
 .feature{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(120deg,#10213c,#0b111e);border:1px solid #24538c;border-radius:24px;overflow:hidden}
 .feature .frame{aspect-ratio:4/3;height:100%}
@@ -95,7 +105,7 @@ footer b{color:var(--text);letter-spacing:2px}
 @media(max-width:600px){
   .wrap{width:calc(100% - 28px)}
   .bar{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0}
-  nav{width:100%;overflow-x:auto}
+  nav{width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
   nav a{padding:6px 11px}
   .grid,.grid.two{grid-template-columns:minmax(0,1fr)}
   .grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -127,6 +137,83 @@ footer b{color:var(--text);letter-spacing:2px}
   .actions{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+/* NOVA / PASTEL YELLOW POLISH */
+:root{
+  --bg:#0b0b09;
+  --panel:#151510;
+  --line:rgba(245,226,151,.15);
+  --blue:#f0d982;
+  --cyan:#f5e7ad;
+  --text:#f7f5eb;
+  --muted:#aaa795;
+  --r:20px;
+}
+body{
+  background:
+    radial-gradient(850px 520px at 88% -8%,rgba(220,190,91,.14),transparent 68%),
+    radial-gradient(720px 480px at -12% 32%,rgba(245,226,151,.07),transparent 70%),
+    var(--bg);
+}
+a:focus-visible{outline-color:#f5e7ad}
+header{background:rgba(11,11,9,.86);border-bottom-color:rgba(245,226,151,.14)}
+.mark{
+  color:#17150d;
+  background:linear-gradient(145deg,#fff2bd,#d9c16e);
+  box-shadow:0 6px 24px rgba(226,199,111,.2);
+}
+.brand small{color:#b7ae8e}
+nav a{color:#d2cfbf}
+nav a:hover{background:rgba(245,226,151,.1);color:#fff0b0}
+.eyebrow{color:#e9d58b}
+h1 span{
+  background:linear-gradient(100deg,#fff0b0 0%,#e8d27f 48%,#c9b66c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.btn{
+  color:#17150d;
+  background:linear-gradient(110deg,#f7e7a4,#d9c16e);
+  box-shadow:0 10px 30px rgba(219,194,111,.16);
+}
+.btn:hover,.card-link:hover{filter:brightness(1.08)}
+.btn.alt{color:#eee9d8;background:#191912;border-color:rgba(245,226,151,.2)}
+.logo{border-color:rgba(239,218,142,.4);box-shadow:0 0 90px rgba(220,190,91,.12)}
+.logo b{
+  color:#f5e7ad;
+  background:linear-gradient(145deg,#292719,#0b0b09);
+  border-color:#dfca83;
+  text-shadow:0 0 28px rgba(239,218,142,.25);
+}
+.stats div,.card{
+  background:linear-gradient(155deg,rgba(28,27,19,.96),rgba(17,17,13,.98));
+  border-color:rgba(245,226,151,.13);
+}
+.stats b{color:#ead58f}
+.card:hover{border-color:rgba(245,226,151,.48);box-shadow:0 14px 36px rgba(0,0,0,.22)}
+.frame{background:radial-gradient(circle,#38321c,#10100c 72%)}
+.frame .fallback{color:#e8d58e}
+.frame.image-failed{background:radial-gradient(circle at 50% 40%,#38321c,#10100c 75%)}
+.status{
+  color:#f5e8b6;background:rgba(214,187,98,.11);
+  border-color:rgba(226,204,128,.34)
+}
+.tags span{color:#e8dfbd;background:rgba(230,211,143,.09);border:1px solid rgba(230,211,143,.1)}
+.card-link{
+  color:#17150d;
+  background:linear-gradient(110deg,#f7e7a4,#d9c16e);
+}
+.feature{
+  background:linear-gradient(120deg,#242216,#12120e);
+  border-color:rgba(226,204,128,.3);
+}
+.feature .frame{background:radial-gradient(circle,#40391f,#11110d 72%)}
+footer{border-top-color:rgba(245,226,151,.14)}
+footer b{color:#f1e4b0}
+@media(hover:hover){
+  .btn,.card-link{transition:transform .2s,filter .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(219,194,111,.22)}
+}
+
 </style>
 </head>
 <body>
@@ -158,7 +245,7 @@ footer b{color:var(--text);letter-spacing:2px}
   <section id="projects">
     <div class="head"><div><div class="eyebrow">01 / FEATURED PROJECT</div><h2>Introducing HUN AI</h2></div><p>Your assistant concept inside the HUN ecosystem. Currently in development.</p></div>
     <div class="feature">
-      <div class="frame"><span class="fallback">AI</span><img src="https://drive.google.com/thumbnail?id=1WNl3Q4xDxYnO3X070seljVw9JP2KfE2I&sz=w1200" alt="HUN AI character"></div>
+      <div class="frame"><span class="fallback">AI</span><img fetchpriority="high" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1WNl3Q4xDxYnO3X070seljVw9JP2KfE2I&sz=w1200" alt="HUN AI character"></div>
       <div class="body">
         <span class="status">UNDER DEVELOPMENT</span>
         <h3>HUN AI</h3>
@@ -172,43 +259,43 @@ footer b{color:var(--text);letter-spacing:2px}
   <section id="apps">
     <div class="head"><div><div class="eyebrow">02 / SOFTWARE</div><h2>Apps &amp; Utilities</h2></div><p>Tools and experiences being built under the Team Hunos name.</p></div>
     <div class="grid">
-      <article class="card"><div class="frame"><span class="fallback">♫</span></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>ChillSongPlare</h3><p>A music player concept for desktop and mobile, with playlists, themes and background playback goals.</p><div class="tags"><span>MUSIC</span><span>DESKTOP</span><span>MOBILE</span></div></div></article>
-      <article class="card"><div class="frame"><span class="fallback">H⌕</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=1iDMzKC_BJLZxwr11uuZNN8458gYYDf-x&sz=w1200" alt="HUN Browser"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN Browser</h3><p>A lightweight desktop browser concept with a clean home page, shortcuts, themes and an incognito option.</p><div class="tags"><span>BROWSER</span><span>ELECTRON</span></div></div></article>
-      <article class="card"><div class="frame"><span class="fallback">H</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=1_Ussxn37kmC9rTpYwZv0jA4YmAAj2_fU&sz=w1200" alt="HUN'S HEALTH"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN'S HEALTH</h3><p>A running tracker concept with GPS route tracking, speed, distance and music controls.</p><div class="tags"><span>FITNESS</span><span>GPS</span><span>MOBILE</span></div></div></article>
+      <article class="card"><div class="frame"><span class="fallback">CSP</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1X7Kvb9ZaOdbmNjbkDEqhdJak2JI6npc6&sz=w1200" alt="ChillSongPlare app artwork"></div><div class="body"><span class="status">PROJECT LINK</span><h3>ChillSongPlare</h3><p>A music player for desktop and mobile, with playlists, themes and a growing set of playback features.</p><div class="tags"><span>MUSIC</span><span>DESKTOP</span><span>MOBILE</span></div><a class="card-link" href="https://blessed0012.github.io/" target="_blank" rel="noopener noreferrer">Open ChillSongPlare ↗</a></div></article>
+      <article class="card"><div class="frame"><span class="fallback">H⌕</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1iDMzKC_BJLZxwr11uuZNN8458gYYDf-x&sz=w1200" alt="HUN Browser"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN Browser</h3><p>A lightweight desktop browser concept with a clean home page, shortcuts, themes and an incognito option.</p><div class="tags"><span>BROWSER</span><span>ELECTRON</span></div></div></article>
+      <article class="card"><div class="frame"><span class="fallback">H</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1_Ussxn37kmC9rTpYwZv0jA4YmAAj2_fU&sz=w1200" alt="HUN'S HEALTH"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN'S HEALTH</h3><p>A running tracker concept with GPS route tracking, speed, distance and music controls.</p><div class="tags"><span>FITNESS</span><span>GPS</span><span>MOBILE</span></div></div></article>
     </div>
   </section>
 
   <section id="os">
     <div class="head"><div><div class="eyebrow">03 / OPERATING SYSTEMS</div><h2>The HUN OS Collection</h2></div><p>Four editions. One shared identity. All editions are currently in development.</p></div>
     <div class="grid two">
-      <article class="card"><div class="frame"><span class="fallback">11</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=1FNReGU8qP2U15avLwc-OuE-QfkXo15kG&sz=w1400" alt="HUN OS 11"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN OS 11</h3><p>The modern HUN OS edition with a refreshed desktop direction and Team Hunos styling.</p><div class="tags"><span>STANDARD EDITION</span><span>WINDOWS BASED</span></div></div></article>
-      <article class="card"><div class="frame"><span class="fallback">10</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=1km3bk5vvIHD0pf_dZAxXlbLkeUORntTP&sz=w1400" alt="HUN OS 10"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN OS 10</h3><p>A Windows 10 based HUN OS edition with a clean, familiar desktop direction.</p><div class="tags"><span>STANDARD EDITION</span><span>WINDOWS BASED</span></div></div></article>
-      <article class="card"><div class="frame"><span class="fallback">11 G</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=12f092LwRZy3DxkYSzg0Xq5Vrakbguxf2&sz=w1400" alt="HUN OS 11 Gaming"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN OS 11 GAMING</h3><p>A gaming focused HUN OS 11 edition concept with performance and customization goals.</p><div class="tags"><span>GAMING EDITION</span><span>WINDOWS BASED</span></div></div></article>
-      <article class="card"><div class="frame"><span class="fallback">10 G</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=17ipspL9q21bn3Yk_FL9QVDJyPzo_FxXS&sz=w1400" alt="HUN OS 10 Gaming"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN OS 10 GAMING</h3><p>A gaming focused HUN OS 10 edition concept with a performance oriented look.</p><div class="tags"><span>GAMING EDITION</span><span>WINDOWS BASED</span></div></div></article>
+      <article class="card"><div class="frame"><span class="fallback">11</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1FNReGU8qP2U15avLwc-OuE-QfkXo15kG&sz=w1400" alt="HUN OS 11"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN OS 11</h3><p>The modern HUN OS edition with a refreshed desktop direction and Team Hunos styling.</p><div class="tags"><span>STANDARD EDITION</span><span>WINDOWS BASED</span></div></div></article>
+      <article class="card"><div class="frame"><span class="fallback">10</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1km3bk5vvIHD0pf_dZAxXlbLkeUORntTP&sz=w1400" alt="HUN OS 10"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN OS 10</h3><p>A Windows 10 based HUN OS edition with a clean, familiar desktop direction.</p><div class="tags"><span>STANDARD EDITION</span><span>WINDOWS BASED</span></div></div></article>
+      <article class="card"><div class="frame"><span class="fallback">11 G</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=12f092LwRZy3DxkYSzg0Xq5Vrakbguxf2&sz=w1400" alt="HUN OS 11 Gaming"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN OS 11 GAMING</h3><p>A gaming focused HUN OS 11 edition concept with performance and customization goals.</p><div class="tags"><span>GAMING EDITION</span><span>WINDOWS BASED</span></div></div></article>
+      <article class="card"><div class="frame"><span class="fallback">10 G</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=17ipspL9q21bn3Yk_FL9QVDJyPzo_FxXS&sz=w1400" alt="HUN OS 10 Gaming"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>HUN OS 10 GAMING</h3><p>A gaming focused HUN OS 10 edition concept with a performance oriented look.</p><div class="tags"><span>GAMING EDITION</span><span>WINDOWS BASED</span></div></div></article>
     </div>
   </section>
 
   <section id="games">
     <div class="head"><div><div class="eyebrow">04 / ROBLOX STUDIOS</div><h2>Roblox Projects</h2></div><p>Worlds, games and experiments being developed for Roblox.</p></div>
     <div class="grid two">
-      <article class="card"><div class="frame"><span class="fallback">FDX</span><img class="small" loading="lazy" src="https://tr.rbxcdn.com/180DAY-3030354454820a32cb0ba75953391aaa/150/150/Image/Webp/noFilter" alt="FHORZA DRIFT X"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>FHORZA DRIFT X</h3><p>A driving game concept with a Japan inspired setting, car culture and a detailed showroom.</p><div class="tags"><span>DRIVING</span><span>ROBLOX</span></div></div></article>
-      <article class="card"><div class="frame"><span class="fallback">TM</span><img loading="lazy" src="https://tr.rbxcdn.com/180DAY-969bf091de4ab18c183e308ae33661ff/768/432/Image/Webp/noFilter" alt="Untitled The Meeting"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>Untitled The Meeting</h3><p>A Roblox project currently being developed under Team Hunos.</p><div class="tags"><span>ROBLOX</span><span>GAME</span></div></div></article>
+      <article class="card"><div class="frame"><span class="fallback">FDX</span><img class="small" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://tr.rbxcdn.com/180DAY-3030354454820a32cb0ba75953391aaa/150/150/Image/Webp/noFilter" alt="FHORZA DRIFT X"></div><div class="body"><span class="status">IN DEVELOPMENT</span><h3>FHORZA DRIFT X</h3><p>A driving game concept with a Japan inspired setting, car culture and a detailed showroom.</p><div class="tags"><span>DRIVING</span><span>ROBLOX</span></div></div></article>
+      <a class="card" href="https://www.roblox.com/games/94672619886618/Untileld-THE-MEETING" target="_blank" rel="noopener noreferrer" aria-label="Open Untitled The Meeting on Roblox"><div class="frame"><span class="fallback">TM</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://tr.rbxcdn.com/180DAY-969bf091de4ab18c183e308ae33661ff/768/432/Image/Webp/noFilter" alt="Untitled The Meeting"></div><div class="body"><span class="status">OPEN ON ROBLOX ↗</span><h3>Untitled The Meeting</h3><p>A Roblox project currently being developed under Team Hunos.</p><div class="tags"><span>ROBLOX</span><span>GAME</span></div></div></a>
     </div>
   </section>
 
   <section id="team">
     <div class="head">
       <div class="teamline">
-        <div class="frame"><span class="fallback">H</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=1WNl3Q4xDxYnO3X070seljVw9JP2KfE2I&sz=w500" alt="HUN AI character"></div>
-        <div><div class="eyebrow">THE PEOPLE</div><h2>Team Honeybun Devs</h2></div>
+        <div class="frame"><span class="fallback">H</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1WNl3Q4xDxYnO3X070seljVw9JP2KfE2I&sz=w500" alt="HUN AI character"></div>
+        <div><div class="eyebrow">THE PEOPLE</div><h2>Team Hunos</h2></div>
       </div>
       <p>The people behind Team Hunos and its projects.</p>
     </div>
     <div class="grid four">
-      <article class="card person"><div class="frame"><span class="fallback">B</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=1nwspIf-kndjnWJHXBoHWcWobw4tAfVM9&sz=w900" alt="Blessed"></div><div class="body"><h3>BLESSED</h3><p>Founder / Developer</p></div></article>
-      <article class="card person"><div class="frame"><span class="fallback">B</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=15y_0S5IuuO48NzIVdxuY7jT-Aj5TDeqh&sz=w900" alt="Ben"></div><div class="body"><h3>BEN</h3><p>Developer</p></div></article>
-      <article class="card person"><div class="frame"><span class="fallback">A</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=17TSi8UM1QFeKoDGa2K-URX2AISHJSuoV&sz=w900" alt="Ashley"></div><div class="body"><h3>ASHLEY</h3><p>Team Member</p></div></article>
-      <article class="card person"><div class="frame"><span class="fallback">K</span><img loading="lazy" src="https://drive.google.com/thumbnail?id=10x0-Ytm7jfL0n6T5OiW5MZQJT87JQPBW&sz=w900" alt="Kayla"></div><div class="body"><h3>KAYLA</h3><p>Team Member</p></div></article>
+      <a class="card person" href="https://www.roblox.com/users/8043577618/profile" target="_blank" rel="noopener noreferrer" aria-label="Open Blessed’s Roblox profile"><div class="frame"><span class="fallback">B</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1nwspIf-kndjnWJHXBoHWcWobw4tAfVM9&sz=w900" alt="Blessed"></div><div class="body"><h3>BLESSED</h3><p>Founder / Developer</p></div></a>
+      <a class="card person" href="https://www.roblox.com/users/7662393312/profile" target="_blank" rel="noopener noreferrer" aria-label="Open Ben’s Roblox profile"><div class="frame"><span class="fallback">B</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=15y_0S5IuuO48NzIVdxuY7jT-Aj5TDeqh&sz=w900" alt="Ben"></div><div class="body"><h3>BEN</h3><p>Developer</p></div></a>
+      <a class="card person" href="https://www.roblox.com/users/9629014479/profile?friendshipSourceType=PlayerSearch" target="_blank" rel="noopener noreferrer" aria-label="Open Ashley’s Roblox profile"><div class="frame"><span class="fallback">A</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=17TSi8UM1QFeKoDGa2K-URX2AISHJSuoV&sz=w900" alt="Ashley"></div><div class="body"><h3>ASHLEY</h3><p>Team Member</p></div></a>
+      <a class="card person" href="https://www.roblox.com/users/9928703079/profile" target="_blank" rel="noopener noreferrer" aria-label="Open Kayla’s Roblox profile"><div class="frame"><span class="fallback">K</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=10x0-Ytm7jfL0n6T5OiW5MZQJT87JQPBW&sz=w900" alt="Kayla"></div><div class="body"><h3>KAYLA</h3><p>Team Member</p></div></a>
     </div>
   </section>
 </main>
@@ -216,19 +303,61 @@ footer b{color:var(--text);letter-spacing:2px}
 <footer><div class="wrap"><div><b>HUN LABS</b><br>Built by Team Hunos.</div><div>GAMES · OS · APPS<br>© 2026 Team Hunos. Projects in development.</div></div></footer>
 
 <script>
-// Show the letter fallback if a picture fails; otherwise add the blurred backdrop.
-document.querySelectorAll('.frame img').forEach(img=>{
-  const loaded=()=>{
-    const blur=document.createElement('div');
-    blur.className='blur';
-    blur.style.backgroundImage=`url("${img.src}")`;
-    img.parentElement.prepend(blur);
-    img.parentElement.classList.add('has-img');
+(() => {
+  const driveFallback = (url) => {
+    try {
+      const parsed = new URL(url, location.href);
+      const id = parsed.searchParams.get("id");
+      if (!id || !parsed.hostname.includes("drive.google.com")) return null;
+      return `https://drive.google.com/uc?export=view&id=${encodeURIComponent(id)}`;
+    } catch {
+      return null;
+    }
   };
-  const failed=()=>img.remove();
-  if(img.complete && img.src){ img.naturalWidth ? loaded() : failed(); }
-  else{ img.addEventListener('load',loaded,{once:true}); img.addEventListener('error',failed,{once:true}); }
-});
+
+  document.querySelectorAll(".frame img").forEach((img) => {
+    const frame = img.closest(".frame");
+    if (!frame) return;
+
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+
+    let triedFallback = false;
+    let settled = false;
+
+    const loaded = () => {
+      if (settled || !img.naturalWidth) return;
+      settled = true;
+      frame.classList.add("has-img");
+      frame.classList.remove("image-failed");
+      const fallback = frame.querySelector(".fallback");
+      if (fallback) fallback.setAttribute("aria-hidden", "true");
+    };
+
+    const failed = () => {
+      if (settled) return;
+      if (!triedFallback) {
+        const alternative = driveFallback(img.src);
+        if (alternative && alternative !== img.src) {
+          triedFallback = true;
+          img.src = alternative;
+          return;
+        }
+      }
+      settled = true;
+      frame.classList.add("image-failed");
+      img.remove();
+    };
+
+    img.addEventListener("load", loaded);
+    img.addEventListener("error", failed);
+
+    if (img.complete) {
+      if (img.naturalWidth) loaded();
+      else failed();
+    }
+  });
+})();
 </script>
 </body>
 </html>
